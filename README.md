@@ -37,8 +37,8 @@ Options are optional and only read from the object form in `plugins`:
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `verbosity` | `1 \| 2 \| 3` | `2` | How detailed each progress update is. `1`: one short sentence; `2`: standard 1–2 sentences; `3`: detailed 2–3 sentences explaining reasons and impact. |
-| `frequency` | `1 \| 2 \| 3` | `2` | How often the assistant gives progress updates. `1`: very low — at most one opening sentence with the overall plan, no updates during execution, speak only when blocked or when a decision is needed, then summarize at the end; `2`: moderate — every 4–5 tool calls, at phase changes, or on important results, merging consecutive commands; `3`: high — before and after every tool call. |
+| `verbosity` | `1 \| 2 \| 3` | `2` | How detailed each progress update is. `1`: very brief, one short sentence saying what is being done or what the result is; `2`: standard, one or two sentences covering what is happening, why, or what the result means and what comes next; `3`: detailed, two or three sentences adding reasons, possible impact, and key findings. |
+| `frequency` | `1 \| 2 \| 3` | `2` | How often the assistant gives progress updates. `1`: quiet — one opening sentence with the overall plan, no updates during execution unless blocked or a decision is needed, then summarize at the end; `2`: every four to five tool calls, at phase changes, or on important results, merging consecutive commands; `3`: every tool call — explain each call before it runs and what its result means afterwards, including each tool when several are issued in the same turn. |
 
 Invalid or out-of-range values fall back to the defaults. The narration language always follows the user's current language.
 
@@ -73,7 +73,7 @@ Quiet mode for long multi-command tasks:
 }
 ```
 
-Detailed explanations:
+Detailed explanations for every tool call:
 
 ```json
 {
@@ -94,6 +94,10 @@ Remove the entry from `plugins`, or disable it by ID:
   "plugins": ["opencode-narrator@latest", "-opencode-narrator"]
 }
 ```
+
+## Benchmark
+
+A reproducible benchmark comparing narration settings lives in [`benchmark/`](benchmark/README.md). Its temporary output goes to `benchmark/output/` and is not committed.
 
 ## License
 

@@ -1,0 +1,9 @@
+{
+  "id": "m12",
+  "name": "module-12",
+  "status": "failed",
+  "severity": "medium",
+  "checks": 10,
+  "failedChecks": 2,
+  "errorCode": "E-104"
+}

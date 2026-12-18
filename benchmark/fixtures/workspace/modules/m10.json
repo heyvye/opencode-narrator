@@ -1,0 +1,9 @@
+{
+  "id": "m10",
+  "name": "module-10",
+  "status": "failed",
+  "severity": "low",
+  "checks": 6,
+  "failedChecks": 1,
+  "errorCode": "E-500"
+}

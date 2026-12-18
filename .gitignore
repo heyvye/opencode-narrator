@@ -6,5 +6,6 @@ npm-debug.log*
 .env.*
 coverage/
 dist/
+benchmark/output/
 .DS_Store
 Thumbs.db
