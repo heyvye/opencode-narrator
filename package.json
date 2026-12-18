@@ -1,0 +1,24 @@
+{
+  "name": "opencode-narrator",
+  "version": "0.1.0",
+  "description": "OpenCode plugin that makes the assistant narrate its execution as concise step-by-step natural language, with commands as secondary support.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "narrator",
+    "progress",
+    "commentary"
+  ],
+  "license": "MIT",
+  "author": "heyvye",
+  "dependencies": {
+    "@opencode/plugin": "^2.6.3"
+  }
+}
