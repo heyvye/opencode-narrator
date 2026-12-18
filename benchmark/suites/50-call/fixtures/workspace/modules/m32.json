@@ -1,0 +1,9 @@
+{
+  "id": "m32",
+  "name": "module-32",
+  "status": "ok",
+  "severity": "none",
+  "checks": 10,
+  "failedChecks": 0,
+  "errorCode": null
+}

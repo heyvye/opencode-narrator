@@ -6,9 +6,12 @@ import { fileURLToPath } from "node:url"
 
 const BENCH = path.dirname(fileURLToPath(import.meta.url))
 const REPO = path.dirname(BENCH)
-const WORKSPACE = path.join(BENCH, "fixtures", "workspace")
-const OUTPUT = path.join(BENCH, "output")
-const PROMPT = fs.readFileSync(path.join(BENCH, "prompt.md"), "utf8").trim()
+const argv = process.argv.slice(2)
+const suiteArg = argv.find((arg) => arg.startsWith("--suite="))
+const SUITE = suiteArg ? path.join(BENCH, "suites", suiteArg.slice("--suite=".length)) : BENCH
+const WORKSPACE = path.join(SUITE, "fixtures", "workspace")
+const OUTPUT = path.join(SUITE, "output")
+const PROMPT = fs.readFileSync(path.join(SUITE, "prompt.md"), "utf8").trim()
 const CONFIG =
   process.env.OPENCODE_CONFIG || path.join(os.homedir(), ".config", "opencode", "opencode.json")
 const CLI = process.env.OPENCODE_CLI || "opencode"
@@ -22,7 +25,6 @@ const ALL_CASES = [
   { label: "baseline", baseline: true },
 ]
 
-const argv = process.argv.slice(2)
 const force = argv.includes("--force")
 const onlyArg = argv.find((arg) => arg.startsWith("--only="))
 const only = onlyArg ? new Set(onlyArg.slice("--only=".length).split(",").map((s) => s.trim())) : null

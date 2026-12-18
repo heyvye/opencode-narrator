@@ -1,0 +1,9 @@
+{
+  "id": "m23",
+  "name": "module-23",
+  "status": "ok",
+  "severity": "none",
+  "checks": 7,
+  "failedChecks": 0,
+  "errorCode": null
+}

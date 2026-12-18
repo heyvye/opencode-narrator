@@ -1,0 +1,9 @@
+{
+  "id": "m49",
+  "name": "module-49",
+  "status": "failed",
+  "severity": "low",
+  "checks": 9,
+  "failedChecks": 1,
+  "errorCode": "E-401"
+}

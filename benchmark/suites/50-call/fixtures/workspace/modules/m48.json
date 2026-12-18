@@ -1,0 +1,9 @@
+{
+  "id": "m48",
+  "name": "module-48",
+  "status": "failed",
+  "severity": "medium",
+  "checks": 12,
+  "failedChecks": 1,
+  "errorCode": "E-207"
+}

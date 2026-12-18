@@ -8,6 +8,7 @@ Reproducible local benchmark for comparing `opencode-narrator` settings against 
 - `fixtures/workspace/` — fixed fixture. Expected result: 20 modules, 12 ok, 8 failed (high 3, medium 3, low 2), error codes `E-104` x3, `E-207` x2, `E-500` x2, `E-310` x1, total checks 204, total failed checks 18.
 - `run.mjs` — runner. It temporarily normalizes and edits the global OpenCode config for each case, waits for hot reload, runs `opencode run`, records raw output and metrics, then restores the original config in a `finally` block.
 - `results/` — committed summaries for notable runs (optional).
+- `suites/50-call/` — larger follow-up suite with 50 module files targeting roughly 50 tool calls per run (see its README).
 - `output/` — temporary per-run artifacts; gitignored.
 
 ## Run
@@ -26,6 +27,7 @@ Environment variables:
 
 Options:
 
+- `--suite=50-call` — run the 50-call suite under `benchmark/suites/50-call/` instead of the default 20-module suite.
 - `--only=2+1,2+2` — run only selected cases.
 - `--force` — rerun cases even if their output files already exist.
 
