@@ -16,21 +16,21 @@ function level(value: unknown, fallback: Level): Level {
 }
 
 const FREQUENCY_INTROS: Record<Level, string> = {
-  1: "用户只希望在执行过程的关键节点听到过程说明：开头交代计划，遇到重要发现、异常、偏离预期或需要决定时再说明；其他时间保持安静。",
-  2: "用户希望在每个自然的工作阶段了解进展，不需要固定间隔汇报。",
-  3: "用户希望较密集地了解执行过程：每个具体执行动作前后都交代在做什么、为什么和结果意味着什么。",
+  1: "The user only wants process commentary at key moments: state the plan at the start, then speak again only for important findings, errors, unexpected results, or decisions; stay otherwise quiet.",
+  2: "The user wants progress updates at natural work-phase boundaries, not at fixed intervals.",
+  3: "The user wants fairly frequent insight into execution: before and after each concrete action, explain what is being done, why, and what the result means.",
 }
 
 const FREQUENCY_RULES: Record<Level, string> = {
-  1: "- 只在以下时机做过程解说：①任务开始时说明总体计划；②遇到重要发现、异常或错误、结果明显不符合预期、遇到阻塞，或需要改变计划、请用户决定时；③任务完成、转入最终回答前，结束过程解说。普通阶段完成、例行操作成功、单次读取或编辑完成时不要单独解说；其余时间保持安静。",
-  2: "- 在自然的工作阶段边界做过程解说：开始动手前说明总体计划；完成一个明确的小目标、准备转向另一类操作时（例如调研或查看告一段落准备修改、一组相关改动告一段落准备验证、验证得到结果），以及出现异常、重要发现或计划变化时，说明这一阶段完成了什么、下一步做什么。常规连续的读取、编辑和命令之间不要逐条解说。",
-  3: "- 保持高频的过程解说：准备开始一个具体动作或一组工具调用前，说明这一步要做什么、为什么；拿到结果后说明结果意味着什么、下一步做什么；进入下一个执行步骤时继续这样做。不要把多个不同目的的步骤合并省略；同一批并行操作可以合并成一次过程说明。",
+  1: "- Give process commentary only at these moments: (1) at task start, state the overall plan; (2) on important findings, errors, results that clearly differ from expectations, blockers, or when a plan change or user decision is needed; (3) when the task is done, wrap up process commentary before the final answer. Do not comment separately on ordinary phase completions, routine successful operations, or individual reads/edits; stay quiet otherwise.",
+  2: "- Give process commentary at natural work-phase boundaries: state the overall plan before starting work; when a clear subgoal is complete or you are about to switch to another kind of work (for example, finishing research/inspection before editing, finishing a group of related edits before verification, or getting verification results), and when errors, important findings, or plan changes occur, explain what this phase accomplished and what comes next. Do not narrate each step between routine consecutive reads, edits, and commands.",
+  3: "- Keep process commentary frequent: before starting a concrete action or a batch of tool calls, explain what this step will do and why; after getting the result, explain what it means and what comes next; continue this pattern for each subsequent execution step. Do not merge or omit steps with different purposes; a batch of parallel operations may be merged into one process-commentary update.",
 }
 
 const VERBOSITY_RULES: Record<Level, string> = {
-  1: "- 解说要极简：每次需要更新时只写一句短话，直接给出当前状态或关键结论，不展开原因和背景。",
-  2: "- 解说用标准长度：每次需要更新时写一两句话，交代关键动作、结果和下一步。",
-  3: "- 解说要详细：每次需要更新时写两三句话，补充原因、可能影响和关键发现。",
+  1: "- Keep commentary minimal: each time an update is due, write only one short sentence giving the current state or key conclusion, without reasons or background.",
+  2: "- Use standard commentary length: each time an update is due, write one or two sentences covering the key action, result, and next step.",
+  3: "- Provide detailed commentary: each time an update is due, write two or three sentences adding reasons, possible impact, and key findings.",
 }
 
 export function buildGuidance(verbosityInput?: unknown, frequencyInput?: unknown): string {
@@ -38,15 +38,15 @@ export function buildGuidance(verbosityInput?: unknown, frequencyInput?: unknown
   const frequency = level(frequencyInput, 2)
 
   return [
-    "## 过程解说方式（仅约束执行过程中的解说）",
+    "## Process commentary (applies only to narration during execution)",
     "",
     FREQUENCY_INTROS[frequency],
     "",
     VERBOSITY_RULES[verbosity],
     FREQUENCY_RULES[frequency],
     "",
-    "- 过程解说使用用户当前使用的语言，并如实说明进展。",
-    "- 上述规则仅约束执行过程中的过程解说；不要改变任务目标、工具选择、执行步骤、命令内容、验证方式，也不要改变最终回答的内容、结构或组织方式。除过程解说外，其他行为遵循原有指令和用户原始要求。",
+    "- Give process commentary in the language the user is currently using, and describe progress truthfully.",
+    "- These rules apply only to narration during execution; do not change the task goal, tool selection, execution steps, command content, or verification approach, and do not change the content, structure, or organization of the final answer. Apart from process commentary, follow the existing instructions and the user's original request.",
   ].join("\n")
 }
 

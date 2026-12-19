@@ -12,7 +12,7 @@ Before every model request in the agent loop, the plugin appends a short guidanc
 - how much detail each commentary update carries (verbosity);
 - a scope guardrail telling the assistant not to change anything else about how it works or answers.
 
-The assistant replies in the user's current language. The plugin only changes the outgoing request for that model call; it does not rewrite stored history or project files, and it does not make extra model calls.
+The guidance itself is written in English, while the assistant is instructed to give process commentary in the user's current language. The plugin only changes the outgoing request for that model call; it does not rewrite stored history or project files, and it does not make extra model calls.
 
 ## Requirements
 
