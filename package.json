@@ -1,6 +1,6 @@
 {
   "name": "opencode-narrator",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "OpenCode plugin that adds process-commentary guidance while the assistant executes a task, without changing task strategy or the final answer.",
   "type": "module",
   "exports": {
