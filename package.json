@@ -1,7 +1,7 @@
 {
   "name": "opencode-narrator",
   "version": "0.2.0",
-  "description": "OpenCode plugin that makes the assistant narrate its execution as concise step-by-step natural language, with commands as secondary support.",
+  "description": "OpenCode plugin that adds process-commentary guidance while the assistant executes a task, without changing task strategy or the final answer.",
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
