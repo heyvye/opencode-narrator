@@ -9,7 +9,10 @@ function level(value: unknown, fallback: Level): Level {
       : typeof value === "string" && value.trim() !== ""
         ? Number(value)
         : Number.NaN
-  return parsed === 1 || parsed === 2 || parsed === 3 ? parsed : fallback
+  if (!Number.isFinite(parsed)) return fallback
+  if (parsed <= 1) return 1
+  if (parsed >= 3) return 3
+  return Math.round(parsed) as Level
 }
 
 const FREQUENCY_INTROS: Record<Level, string> = {
