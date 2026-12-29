@@ -1,6 +1,6 @@
 {
   "name": "opencode-narrator",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "OpenCode plugin that adds process-commentary guidance while the assistant executes a task, without changing task strategy or the final answer.",
   "type": "module",
   "exports": {
@@ -18,6 +18,14 @@
   ],
   "license": "MIT",
   "author": "heyvye",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/heyvye/opencode-narrator.git"
+  },
+  "homepage": "https://github.com/heyvye/opencode-narrator#readme",
+  "bugs": {
+    "url": "https://github.com/heyvye/opencode-narrator/issues"
+  },
   "dependencies": {
     "@opencode/plugin": "^2.6.3"
   }
